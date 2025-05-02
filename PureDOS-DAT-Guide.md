@@ -50,3 +50,28 @@ The exception to this is freeware. If a game has been released as freeware, you 
 eXoDOS is another DOS archival effort, but it is effectively a pirating project. Do not reference eXoDOS as a source for PureDOS.
 
 After you have identified an archive source, you are ready to install your game and begin the DOSZ creation process.
+
+## Game Installation
+
+Assuming you are able to use installation media for your game, the next step is to produce a clean install of the game files. This will allow you to collect them in a zip file to create your DOSZ. The easiest way to do this is to use a separate standalone version of DOSBox. Personally, I use [DOSBox Staging](https://www.dosbox-staging.org/) which allows for some advanced features that make the process easier (notably, it allows you to use the `imgmount` command to mount multiple floppies/CDs at once and switch between them on the fly). Specific tips in this section will use DOSBox Staging as a reference. If you use a different version of DOSBox, you may need to look up how features work in that version.
+
+Before starting, it will be easier if your install media images are in the following formats:
+* Floppies: `.img` (or `.ima` which is effectively the same thing)
+* CDs: `.ISO`
+
+Start up DOSBox Staging and run the following command:
+* Floppies: `imgmount a disk1.img disk2.img disk3.img -t floppy` (where disk1.img, disk2.img, etc. are the filenames of your floppy images)
+* CDs: `imgmount d CD1.ISO CD2.ISO CD3.ISO -t iso` (where CD1.ISO, CD2.ISO, etc. are the filenames of your CD images)
+
+This will mount all of your floppies/CDs at once and activate the first one in the list. After this, you can hit Ctrl-F4 to switch to the next image in the list. This will not make any visible changes in the main DOSBox Staging window, but you can see the change in the separate terminal window that runs alongside.
+
+Now you can switch to `A:\` or `D:\` (depending on whether you are using a floppy or CD). Find the installation program. This is typically something like `INSTALL.EXE` to the point that, nine times out of ten, you can just type `INSTALL` and it will work. If not, you will need to use `dir` to examine the file listing and find the installation program. It may be in a directory, especially in the case of CDs. You can switch to a directory using the command `cd DIRECTORY` where DIRECTORY is the name of the directory. `cd..` will bring you back up a level.
+
+Once you've started the installation program, I recommend having a document program open alongside to take notes. You will need to keep a record of the exact selections you make while performing the install. Whether you end up needing this later will be determined at a later point, but you can save yourself the trouble of rerunning the installation later if you write it down now. Make note of the exact choices, such as `Select Sound Card: SoundBlaster Pro`.
+
+Here are some typical installation options and how to handle them:
+* Installation directory: This generally doesn't matter too much. You can just install to the default. The programs users build DOSZs with will sort files into the proper directories. You don't need to record this one in your installation instructions.
+* Sound: In general, the "default" for sound selection will be SoundBlaster Pro if it is available. If there are issues with SoundBlaster playing, AdLib may also be used. If the game supports MT-32 sound, that can be ignored for now as it will be added as an option later in the process.
+* Graphics: You should always select the best graphics and largest resolutions.
+* Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
+* Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
