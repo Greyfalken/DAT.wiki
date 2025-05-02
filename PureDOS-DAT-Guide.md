@@ -1,0 +1,11 @@
+## Quest for DOS Support I: So You Want To Be A DATter
+
+Welcome! If you're reading this guide, hopefully that means you're interested in helping out with the effort to implement DOS support for RetroAchievements. People have been hard at work making this happen, but there's a lot more work to be done and any additional help is greatly appreciated.
+
+Why do we need the DAT file? Well unfortunately, PC games don't work like most console games that can easily be packaged into a single ROM file. They often contain tens (or even hundreds) of separate files in multiple directories, configuration files that change depending on user settings, and other unique intricacies that make it challenging to ensure everyone is playing from the same starting point. Fortunately, the DOSBox Pure core has been created, which plays DOS games from files contained in a DOSZ (zip) file and stores new/modified files in a separate location. Along with an optional DOSC file for settings, this allows DOS games to be hashed by RA just like console ROMs. More information on DOSBox Pure can be found on its [GitHub page](https://github.com/schellingb/dosbox-pure).
+
+In order for RA to have a valid set of hashes for DOS games, each game's file structure has to be manually added to a master DAT file. That's where you come in. Quite a few games have already been added to the DAT, but there are thousands of DOS games out there and the only way they can eventually get achievements is if they're in the DAT. Assistance in this effort will ensure a wide range of games are available for RA developers to create sets for.
+
+The first step in helping out is to get access to the Discord. (Discord link?) The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
+
+Once you've selected a new game to add to the DAT, the next step is to <identify an archive source>.
