@@ -8,7 +8,13 @@ In order for RA to have a valid set of hashes for DOS games, each game's file st
 
 The first step in helping out is to get access to the Discord. (Discord link?) The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
 
-Once you've selected a new game to add to the DAT, the next step is to identify an archive source.
+Once you've selected a new game to add to the DAT, it is recommended to look up some information online about the game and running it in DOSBox. Here are some example pages to check out:
+* [MobyGames](https://www.mobygames.com) - This site contains lots of historical information about games that will be useful during this process, such as developer name, year of release on DOS, patches, and details of releases and rereleases.
+* [PCGamingWiki](https://www.pcgamingwiki.com) - See if there's a page for your game here, as sometimes they will contain information about running the game on DOSBox (such as what cycles the game runs best at).
+* [DOSBox Compatibility List](https://www.dosbox.com/comp_list.php) - This site identifies how well games run in the latest vanilla version of DOSBox and the comment threads will often contain useful information on compatibility.
+* [VOGONS](https://www.vogons.org) - This a forum dedicated to getting old games to run on new hardware. It is recommended to search here for any threads dedicated to the game you're planning to implement.
+
+Now that you've looked up information about your game and running it in DOSBox, it's time to determine what source media you're going to use.
 
 ## Archive Sourcing
 
