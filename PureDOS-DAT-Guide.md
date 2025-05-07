@@ -81,3 +81,46 @@ Here are some typical installation options and how to handle them:
 * Graphics: You should always select the best graphics and largest resolutions.
 * Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
 * Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
+
+After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory and keep the file saved somewhere. This will become your DOSZ and we want to keep the files exactly as they are after installation.
+
+Next, you'll want to actually run the game in the DOSBox program you used to install it. This will be an initial test to see what kinds of things you will need to tweak later. Play a bit into the game and keep some notes on what you notice. Some example items to consider: Do the game's music and sound effects sound correct? Does the game run at an appropriate speed? Is there copy protection? (For sound and speed, if you're not already very familiar with the game, you may want to consult some YouTube videos for reference.)
+
+After you've done some testing, the next step is to set up your DOSZ.
+
+-----
+
+DOSZ Creation
+ * Intro
+ * Filename
+ * Unnecessary files
+ * Timestamps
+
+DOSC Creation
+ * Intro
+ * Config files
+ * DOS.YML
+   * cpu_year/cpu_max_year
+   * run_path
+   * run_input
+   * Sound options
+ * Copy protection
+ * Creating a DOSC with options
+   * Use cases
+   * File structure
+   * DOS.YML overwriting
+ * Shared saves
+
+DOSBox Pure Testing
+ * Intro
+ * PureDOS core in RetroArch/RALibretro
+ * What/how much to test
+ * Running without the CD
+
+Documentation
+ * Intro
+ * PR template
+
+Creating PRs (?)
+
+Updating PRs (?)
