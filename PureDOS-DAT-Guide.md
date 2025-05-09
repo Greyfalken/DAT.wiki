@@ -53,11 +53,11 @@ The exception to this is freeware. If a game has been released as freeware, you 
 
 **Special Note: eXoDOS**
 
-eXoDOS is another DOS game archival effort, but it is effectively a pirating project. Do not reference eXoDOS as a source for PureDOS.
+eXoDOS is another DOS game collection effort, but it is effectively a pirating project. Do not reference eXoDOS as a source for PureDOS.
 
 After you have identified an archive source, you are ready to install your game and begin the DOSZ creation process.
 
-## Game Installation
+## DOSZ Creation
 
 Assuming you are able to use installation media for your game, the next step is to produce a clean install of the game files. This will allow you to collect them in a zip file to create your DOSZ. The easiest way to do this is to use a separate standalone version of DOSBox. Personally, I use [DOSBox Staging](https://www.dosbox-staging.org/) which allows for some advanced features that make the process easier (notably, it allows you to use the `imgmount` command to mount multiple floppies/CDs at once and switch between them on the fly). Specific tips in this section will use DOSBox Staging as a reference. If you use a different version of DOSBox, you may need to look up how features work in that version.
 
@@ -82,19 +82,17 @@ Here are some typical installation options and how to handle them:
 * Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
 * Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
 
-After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory and keep the file saved somewhere. This will become your DOSZ and we want to keep the files exactly as they are after installation.
+After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation. Name the file in the following manner: `Game Name (Developer) (Year).dosz` If the name starts with an article (such as "The" or "A"), move it to the end after a comma. Replace any colons with a dash. For example, The Beast Within: A Gabriel Knight Story becomes `Beast Within, The - A Gabriel Knight Story`
 
-Next, you'll want to actually run the game in the DOSBox program you used to install it. This will be an initial test to see what kinds of things you will need to tweak later. Play a bit into the game and keep some notes on what you notice. Some example items to consider: Do the game's music and sound effects sound correct? Does the game run at an appropriate speed? Is there copy protection? (For sound and speed, if you're not already very familiar with the game, you may want to consult some YouTube videos for reference.)
+Next, you'll want to take a look at the files inside your DOSZ and determine which, if any, can be removed. (Note that you can just add `.zip` to the end of the filename to make it open as a normal zip file, but you'll need to remove it to run it in DOSBox Pure later.) Before performing this step, I would recommend making a backup of the full DOSZ, just in case you accidentally remove a necessary file. For files that can (generally) be safely removed, please refer to [this document](https://github.com/PureDOS/DAT/wiki/Dispensable-Files).
 
-After you've done some testing, the next step is to set up your DOSZ.
+Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Configuration files will often have extensions like `.cfg` or `.ini`. Remove the files you find and store them separately, as we'll need them in the next step.
+
+Now it's time to create the associated DOSC file for your game.
+
+## DOSC Creation
 
 -----
-
-DOSZ Creation
- * Intro
- * Filename
- * Unnecessary files
- * Timestamps
 
 DOSC Creation
  * Intro
@@ -111,7 +109,7 @@ DOSC Creation
    * DOS.YML overwriting
  * Shared saves
 
-DOSBox Pure Testing
+Testing
  * Intro
  * PureDOS core in RetroArch/RALibretro
  * What/how much to test
