@@ -2,11 +2,11 @@
 
 Welcome! If you're reading this guide, hopefully that means you're interested in helping out with the effort to implement DOS support for RetroAchievements. A bunch of folks have been hard at work creating the PureDOS DAT file, but there's still a lot more work to be done and any additional help is greatly appreciated! 
 
-So why do we need this DAT file? Well unfortunately, DOS games don't work like most console games that come in the form of a single ROM file. They often contain tens (or even hundreds) of separate files in multiple directories, configuration files that change depending on user settings, and other unique intricacies that make it challenging to ensure everyone is playing from the same starting point. Fortunately, the DOSBox Pure core has been created, which plays DOS games from files contained in a DOSZ (zip) file and stores new/modified files in a separate location. Along with an optional DOSC file for settings, this allows DOS games to be hashed by RA just like console ROMs. More information on DOSBox Pure can be found on its [GitHub page](https://github.com/schellingb/dosbox-pure).
+So why do we need this DAT file? Well unfortunately, DOS games don't work like most console games that come in the form of a single ROM file. They often contain tens or even hundreds of separate files in multiple directories, configuration files that change depending on user settings, and other unique intricacies that make it challenging to ensure everyone is playing from the same starting point. Fortunately, the DOSBox Pure core has been created, which plays DOS games from files contained in a DOSZ (zip) file and stores any new/modified files during runtime in a separate location. Along with an optional DOSC file for settings, this allows DOS games to be hashed by RA just like console ROMs. More information on DOSBox Pure can be found on its [GitHub page](https://github.com/schellingb/dosbox-pure).
 
-In order for RA to have a valid set of hashes for DOS games, each game's file structure has to be manually added to a master PureDOS DAT file. That's where you come in. Quite a few games have already been added to the DAT, but there are thousands of DOS games out there and the only way they can eventually get achievements is if they're in the DAT. Assistance in this effort will ensure a wide range of games are available for RA developers to create sets for.
+In order for RA to have a valid set of hashes for DOS games, each game's file structure has to be manually added to a master PureDOS DAT file. That's where you come in. Quite a few games have already been added to the DAT, but there are thousands of DOS games out there and the only way they can eventually get achievement support is if they're in the DAT. Assistance in this effort will ensure a wide range of games are available for RA developers to create sets for.
 
-The first step in helping out is to get access to the Discord. (Discord link?) The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
+The first step in helping out is to get access to the Discord. _(Discord link? Or contact info to request access?)_ The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
 
 Once you've selected a new game to add to the DAT, it is recommended to look up some information online about the game and running it in DOSBox. Here are some example pages to check out:
 * [MobyGames](https://www.mobygames.com) - This site contains lots of historical information about games that will be useful during this process, such as developer name, year of release on DOS, patches, and details of releases and rereleases.
@@ -22,7 +22,7 @@ In order to make it easier for users to determine if they have compatible source
 
 **Redump**
 
-Redump is an effort to create an archive of game CD/DVD releases. Their website can be found at [redump.org](http://redump.org/). While CDs did not exist for a portion of DOS' lifetime, many older DOS games were later rereleased on CD. If possible, it is preferable to use these as an archive source as they tend to be the most up-to-date and widely-available versions of games. Find and note down the web address for the page of the specific disc being used. Generally, the latest (USA) version is used as a source, unless there are outside factors preventing it.
+Redump is an effort to create an archive of game CD/DVD releases. Their website can be found at [redump.org](http://redump.org/). While CDs did not exist for a portion of DOS' lifetime, many older DOS games were later rereleased on CD. If possible, it is preferable to use these as an archive source as they tend to be the most up-to-date and widely-available versions of games. Find and note down the web address for the page of the specific disc being used. Generally, the latest (USA) version is used as a source, unless there are specific reasons not to (such as another version being more complete or compatible).
 
 **The Good Old Days (TGOD)**
 
@@ -53,7 +53,7 @@ The exception to this is freeware. If a game has been released as freeware, you 
 
 **Special Note: eXoDOS**
 
-eXoDOS is another DOS game collection effort, but it is effectively a pirating project. Do not reference eXoDOS as a source for PureDOS.
+eXoDOS is another DOS game collection effort, but it is effectively a pirating project. Do not reference eXoDOS as a source for the PureDOS DAT.
 
 After you have identified an archive source, you are ready to install your game and begin the DOSZ creation process.
 
@@ -71,49 +71,61 @@ Start up DOSBox Staging and run the following command:
 
 This will mount all of your floppies/CDs at once and activate the first one in the list. After this, you can hit Ctrl-F4 to switch to the next image in the list. This will not make any visible changes in the main DOSBox Staging window, but you can see the change in the separate terminal window that runs alongside.
 
-Now you can switch to `A:\` or `D:\` (depending on whether you are using a floppy or CD). Find the installation program. This is typically something like `INSTALL.EXE` to the point that, nine times out of ten, you can just type `INSTALL` and it will work. If not, you will need to use `dir` to examine the file listing and find the installation program. It may be in a directory, especially in the case of CDs. You can switch to a directory using the command `cd DIRECTORY` where DIRECTORY is the name of the directory. `cd..` will bring you back up a level.
+Now you can switch to `A:\` or `D:\` (depending on whether you are using a floppy or CD). Find the installation program. This is typically something like `INSTALL.EXE` to the point that, nine times out of ten, you can just type `install` and it will work. If not, you will need to use `dir` to examine the file listing and find the installation program. It may be in a directory, especially in the case of CDs. You can switch to a directory using the command `cd DIRECTORY` where DIRECTORY is the name of the directory. `cd..` will bring you back up a level.
 
 Once you've started the installation program, I recommend having a document program open alongside to take notes. You will need to keep a record of the exact selections you make while performing the install. Whether you end up needing this later will be determined at a later point, but you can save yourself the trouble of rerunning the installation later if you write it down now. Make note of the exact choices, such as `Select Sound Card: SoundBlaster Pro`.
 
 Here are some typical installation options and how to handle them:
 * Installation directory: This generally doesn't matter too much. You can just install to the default. The programs users build DOSZs with will sort files into the proper directories. You don't need to record this one in your installation instructions.
 * Sound: In general, the "default" for sound selection will be SoundBlaster Pro if it is available. If there are issues with SoundBlaster playing, AdLib may also be used. If the game supports MT-32 sound, that can be ignored for now as it will be added as an option later in the process.
-* Graphics: You should always select the best graphics and largest resolutions.
+* Graphics: You should always select the best graphics and highest resolutions.
 * Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
 * Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
 
-After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation. Name the file in the following format: `GAMENAME (YEAR) (COMPANY) (VARIANT).dosz`. GAMENAME should follow Chapter 2 of [The Official No-Intro Convention](https://datomatic.no-intro.org/stuff/The%20Official%20No-Intro%20Convention%20(20071030).pdf). YEAR and COMPANY can be found on the [MobyGames](https://www.mobygames.com) page for the game. VARIANT will only be used for optional secondary files such as digital store releases or unofficially-patched versions (your base file should not have a variant specified).
+After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation. Name the file in the following format: `GAMENAME (YEAR) (COMPANY).dosz`. GAMENAME should follow Chapter 2 of [The Official No-Intro Convention](https://datomatic.no-intro.org/stuff/The%20Official%20No-Intro%20Convention%20(20071030).pdf). YEAR and COMPANY can be found on the [MobyGames](https://www.mobygames.com) page for the game.
 
 Next, you'll want to take a look at the files inside your DOSZ and determine which, if any, can be removed. (Note that you can just add `.zip` to the end of the filename to make it open as a normal zip file, but you'll need to remove it to run it in DOSBox Pure later.) Before performing this step, I would recommend making a backup of the full DOSZ, just in case you accidentally remove a necessary file. For files that can (generally) be safely removed, please refer to [this document](https://github.com/PureDOS/DAT/wiki/Dispensable-Files).
 
-Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Configuration files will often have extensions like `.cfg` or `.ini`. Remove the files you find and store them separately, as we'll need them in the next step.
+Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step.
+
+If the game requires the CD to run, you'll need to convert the CD image to CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN)_
 
 Now it's time to create the associated DOSC file for your game.
 
 ## DOSC Creation
 
------
+To make it easier for users to run the DOSZ files, we use associated DOSC files for automation. They contain things like configuration files, core option settings, commands to run the game, copy protection patches, and more. Like DOSZ files, you can add `.zip` to the end of the filename to treat it like a regular zip file.
 
-DOSC Creation
- * Intro
- * Config files
- * DOS.YML
-   * cpu_year/cpu_max_year
-   * run_path
-   * run_input
-   * Sound options
- * Copy protection
- * Creating a DOSC with options
-   * Use cases
-   * File structure
-   * DOS.YML overwriting
- * Shared saves
+The core of a DOSC is the `DOS.YML` file. This file contains core settings and startup commands for your game. Detailed descriptions of options can be found in [the DOS.YML readme](https://github.com/PureDOS/DAT/blob/main/yml/README.md). For now, create a new file named `DOS.YML` and open it in a text editor. There are two lines you need to add initially (more will likely need to be added later when you start testing the game).
+
+The first line will be for the CPU speed setting. DOSBox Pure will generally automatically set a CPU speed based on the year in the DOSZ filename. However, it has become standard procedure to include a specific CPU speed setting in the `DOS.YML` even if it is the same as the game's release year. For games from 1990 or earlier, add `cpu_year: XXXX` where XXXX is the year. For games from 1991 or later, use `cpu_max_year: XXXX`.
+
+The next line will be your run command. Add `run_path: C:\GAME.EXE` where GAME.EXE is the executable or batch file that runs the game.
+
+Once you've got those lines added, you can zip up the `DOS.YML` into a DOSC file with a filename matching your DOSZ (`GAMENAME (YEAR) (COMPANY) (VARIANT).dosc`). Make sure the DOSC is in the same directory as the DOSZ.
+
+Next, it's time to begin testing your game in DOSBox Pure.
+
+## Testing
+
+
+
+-----
 
 Testing
  * Intro
  * PureDOS core in RetroArch/RALibretro
  * What/how much to test
  * Running without the CD
+
+Updating Your DOSC
+ * Intro
+ * run_input
+ * Sound options
+ * Language options
+ * Copy protection
+
+Variants
 
 Documentation
  * Intro
