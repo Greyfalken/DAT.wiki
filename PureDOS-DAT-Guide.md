@@ -102,7 +102,7 @@ The first line will be for the CPU speed setting. DOSBox Pure will generally aut
 
 The next line will be your run command. Add `run_path: C:\GAME.EXE` where GAME.EXE is the executable or batch file that runs the game.
 
-Once you've got those lines added, you can zip up the `DOS.YML` into a DOSC file with a filename matching your DOSZ (`GAMENAME (YEAR) (COMPANY) (VARIANT).dosc`). Make sure the DOSC is in the same directory as the DOSZ.
+Once you've got those lines added, you can zip up the `DOS.YML` into a DOSC file with a filename matching your DOSZ (`GAMENAME (YEAR) (COMPANY).dosc`). Make sure the DOSC is in the same directory as the DOSZ.
 
 Next, it's time to begin testing your game in DOSBox Pure.
 
