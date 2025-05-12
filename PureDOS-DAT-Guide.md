@@ -117,6 +117,7 @@ Testing
  * PureDOS core in RetroArch/RALibretro
  * What/how much to test
  * Running without the CD
+ * Running the DOSZ without the DOSC
 
 Updating Your DOSC
  * Intro
