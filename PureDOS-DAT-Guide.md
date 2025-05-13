@@ -108,7 +108,7 @@ Now put any configuration files you removed from the DOSZ into your DOSC. When r
 
 Next, it's time to begin testing your game in DOSBox Pure.
 
-## Testing
+## Testing in RetroArch
 
 Okay, that's enough setup. Now it's time to test your game in a runtime environment and determine any tweaks you need to make to your DOSZ or DOSC. You'll be doing this in RetroArch, which will be the primary method of playing the games once RA supports DOS. Make sure you've got the latest build of the DOSBox Pure core from the Discord channel and placed it in RetroArch's cores folder. This is very important as many changes and bug-fixes have been implemented into these builds over the last few months. As noted earlier, you also need to make sure your DOSZ and DOSC files are in the same directory.
 
@@ -125,6 +125,12 @@ After you've performed sufficient testing, the next step will be to update your 
 However, if there is no setup program in the DOSZ, or the game does not start even after configuring the settings, then you will need to put the configuration files in both the DOSZ and the DOSC. This is why we took the time to record our selections during installation. If the configuration files are in the DOSZ, then in order for users to build the DOSZ on their own they have to match the exact installation steps. We will add the installation steps to our DAT input later on. We also duplicate the configuration files in the DOSC so that they can be sourced from there if necessary.
 
 After performing your initial testing, we can move on to updating the DOSC based on the results.
+
+## Updating Your DOSC
+
+Now that you've got an idea how the game runs in DOSBox Pure, you can begin tweaking your DOSC to fix any issues.
+
+The first thing you'll want to do is add a line for `run_input`. This will specify commands to run at startup. You can find full documentation of possible inputs [here](https://github.com/PureDOS/DAT/blob/main/yml/README.md#run-input-sequence). 
 
 -----
 
