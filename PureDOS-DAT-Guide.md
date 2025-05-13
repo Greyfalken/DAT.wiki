@@ -86,9 +86,9 @@ After installation, do not run the game. If it auto-runs after the install progr
 
 Next, you'll want to take a look at the files inside your DOSZ and determine which, if any, can be removed. (Note that you can just add `.zip` to the end of the filename to make it open as a normal zip file, but you'll need to remove it to run it in DOSBox Pure later.) Before performing this step, I would recommend making a backup of the full DOSZ, just in case you accidentally remove a necessary file. For files that can (generally) be safely removed, please refer to [this document](https://github.com/PureDOS/DAT/wiki/Dispensable-Files).
 
-Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step.
+Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step. The files are usually in the base install directory, but if they're in a subdirectory make sure to keep the folder structure intact.
 
-If the game requires the CD to run, you'll need to convert the CD image to CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN)_
+If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN)_
 
 Now it's time to create the associated DOSC file for your game.
 
@@ -102,22 +102,31 @@ The first line will be for the CPU speed setting. DOSBox Pure will generally aut
 
 The next line will be your run command. Add `run_path: C:\GAME.EXE` where GAME.EXE is the executable or batch file that runs the game.
 
-Once you've got those lines added, you can zip up the `DOS.YML` into a DOSC file with a filename matching your DOSZ (`GAMENAME (YEAR) (COMPANY).dosc`). Make sure the DOSC is in the same directory as the DOSZ.
+Once you've got those lines added, you can zip up the `DOS.YML` into a DOSC file with a filename matching your DOSZ (`GAMENAME (YEAR) (COMPANY).dosc`). Make sure the DOSC is located in the same directory as the DOSZ.
+
+Now put any configuration files you removed from the DOSZ into your DOSC. When running games, DOSBox Pure looks at the file structure of the DOSC first before falling back on the DOSZ. So if you have files duplicated in the DOSZ and DOSC (which might be necessary in certain cases), DOSBox Pure will use the DOSC version instead. File structure is maintained, so make sure to put files in a subdirectory in the DOSC if that's how they were arranged in the installation directory.
 
 Next, it's time to begin testing your game in DOSBox Pure.
 
 ## Testing
 
+Okay, that's enough setup. Now it's time to test your game in a runtime environment and determine any tweaks you need to make to your DOSZ or DOSC. You'll be doing this in RetroArch, which will be the primary method of playing the games once RA supports DOS. Make sure you've got the latest build of the DOSBox Pure core from the Discord channel and placed it in RetroArch's cores folder. This is very important as many changes and bug-fixes have been implemented into these builds over the last few months. As noted earlier, you also need to make sure your DOSZ and DOSC files are in the same directory.
 
+Now you can run the game using the DOSBox Pure core from within RetroArch. Be sure to take notes while testing the game, as you will likely have to make a number of changes to your setup based on how it runs. This part of the process is more of an art than a science, so it's difficult to provide step-by-step instructions, but here's a list of some of the things you should be looking out for:
+* Take note of how the game starts. What appears first? Is there a long load time prior to any company logos appearing? We will be adding a command when we update the DOSC to skip any DOS screens that appear before the game loads (WAITMODECHANGE), but sometimes that command can skip over part of the game itself, so it's important to familiarize yourself with how the game looks as it loads. If there are long load times, we can add a command to skip ahead so the user doesn't have to wait through them.
+* What speed is the game running at? Is it running too fast or too slow? We set the CPU cycle speed when we created the DOSC, but there are many times when that needs to be adjusted to make the game run at the correct speed. If you're unfamiliar with how fast the game should be running, you can reference some of the sites mentioned in the introduction or look up some YouTube videos - sometimes there are videos of games running on actual DOS hardware.
+* Play enough of the game to test most of the gameplay involved. Given how long many games are, playing through them in their entirety is a bit much to ask for, but you should play enough to have a good idea of how it's going to run for the users. Make sure to try any different gameplay types that are present in the game, as sometimes they can run at different speeds depending on how they were coded.
+* Change some in-game configuration settings and save your game (if the game supports it). Then close the game, open it again, and reload your save. Check to see if the settings are still changed. This will let you know if everything is being properly saved to the game's `.puredos.zip` file, which is where DOSBox Pure saves any files that are changed during runtime (it can be found in RetroArch's saves directory).
+* Is the game playing music and sound effects properly? If not, you may have to go back to the installation step and select a different sound card - then just put the new config file generated by that install into your DOSC.
+* Does the game have any copy protection? If so, we can add a patch to the DOSC in the next step to prevent users from having to deal with it.
+
+After you've performed sufficient testing, the next step will be to update your DOSC with any changes you identified. However, there is one additional test we need to perform. Any DOSZ we produce needs to be able to run standalone without the DOSC. To test this, move the DOSC file into another directory away from the DOSZ. Also, delete the `.puredos.zip` file for your game from RetroArch's saves directory if there's one there. Now run the DOSZ by itself in RetroArch. Remember how we removed the config files from the DOSZ and put them in the DOSC earlier? That means the game won't have any config files when running the DOSZ by itself. Games will usually handle this by either giving an error or playing without any sound. If this occurs, try to run a setup program from the DOSBox Pure menu and select sound options, then run the game's executable again. If the game runs with sound correctly, then you do not need to do anything further.
+
+However, if there is no setup program in the DOSZ, or the game does not start even after configuring the settings, then you will need to put the configuration files in both the DOSZ and the DOSC. This is why we took the time to record our selections during installation. If the configuration files are in the DOSZ, then in order for users to build the DOSZ on their own they have to match the exact installation steps. We will add the installation steps to our DAT input later on. We also duplicate the configuration files in the DOSC so that they can be sourced from there if necessary.
+
+After performing your initial testing, we can move on to updating the DOSC based on the results.
 
 -----
-
-Testing
- * Intro
- * PureDOS core in RetroArch/RALibretro
- * What/how much to test
- * Running without the CD
- * Running the DOSZ without the DOSC
 
 Updating Your DOSC
  * Intro
@@ -126,10 +135,17 @@ Updating Your DOSC
  * Language options
  * Copy protection
 
-Variants
+Running a CD game without the CD
 
-Documentation
+Variants
  * Intro
+ * Installation Variants
+ * Digital Store Variants
+ * Unofficial Patch Variants
+
+DAT Creation and Documentation
+ * Intro
+ * MakePureDOSDAT
  * PR template
 
 Creating PRs (?)
