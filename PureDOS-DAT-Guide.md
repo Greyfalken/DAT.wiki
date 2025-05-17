@@ -73,6 +73,8 @@ This will mount all of your floppies/CDs at once and activate the first one in t
 
 Now you can switch to `A:\` or `D:\` (depending on whether you are using a floppy or CD). Find the installation program. This is typically something like `INSTALL.EXE` to the point that, nine times out of ten, you can just type `install` and it will work. If not, you will need to use `dir` to examine the file listing and find the installation program. It may be in a directory, especially in the case of CDs. You can switch to a directory using the command `cd DIRECTORY` where DIRECTORY is the name of the directory. `cd..` will bring you back up a level.
 
+(Note that some older games may not have an installation program at all, especially if they were designed to run from the floppy disk. In those cases, go to your C: directory in DOSBox after you've mounted the disk image and run the command `copy a:\*.*`. This will copy all files from the disk to the hard drive. Then you can skip the installation steps below and start with zipping up the files into a DOSZ.)
+
 Once you've started the installation program, I recommend having a document program open alongside to take notes. You will need to keep a record of the exact selections you make while performing the install. Whether you end up needing this later will be determined at a later point, but you can save yourself the trouble of rerunning the installation later if you write it down now. Make note of the exact choices, such as `Select Sound Card: SoundBlaster Pro`.
 
 Here are some typical installation options and how to handle them:
