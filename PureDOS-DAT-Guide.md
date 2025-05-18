@@ -13,6 +13,7 @@ Once you've selected a new game to add to the DAT, it is recommended to look up 
 * [PCGamingWiki](https://www.pcgamingwiki.com) - See if there's a page for your game here, as sometimes they will contain information about running the game on DOSBox (such as what cycles the game runs best at).
 * [DOSBox Compatibility List](https://www.dosbox.com/comp_list.php) - This site identifies how well games run in the latest vanilla version of DOSBox and the comment threads will often contain useful information on compatibility.
 * [VOGONS](https://www.vogons.org) - This a forum dedicated to getting old games to run on new hardware. It is recommended to search here for any threads dedicated to the game you're planning to implement.
+* _(Add The Patches Scrolls link)_
 
 Now that you've looked up information about your game and running it in DOSBox, it's time to determine what source media you're going to use.
 
@@ -84,13 +85,15 @@ Here are some typical installation options and how to handle them:
 * Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
 * Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
 
-After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. The first thing you should do is to zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation. Name the file in the following format: `GAMENAME (YEAR) (COMPANY).dosz`. GAMENAME should follow Chapter 2 of [The Official No-Intro Convention](https://datomatic.no-intro.org/stuff/The%20Official%20No-Intro%20Convention%20(20071030).pdf). YEAR and COMPANY can be found on the [MobyGames](https://www.mobygames.com) page for the game.
+After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. If your game has any _official_ patches from the developers that fix critical bugs, you should apply those now. If the patch is an executable file, you will need to run it from within DOSBox.
+
+After patching, zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation (and official patches). Name the file in the following format: `GAMENAME (YEAR) (COMPANY).dosz`. GAMENAME should follow Chapter 2 of [The Official No-Intro Convention](https://datomatic.no-intro.org/stuff/The%20Official%20No-Intro%20Convention%20(20071030).pdf). YEAR and COMPANY can be found on the [MobyGames](https://www.mobygames.com) page for the game.
 
 Next, you'll want to take a look at the files inside your DOSZ and determine which, if any, can be removed. (Note that you can just add `.zip` to the end of the filename to make it open as a normal zip file, but you'll need to remove it to run it in DOSBox Pure later.) Before performing this step, I would recommend making a backup of the full DOSZ, just in case you accidentally remove a necessary file. For files that can (generally) be safely removed, please refer to [this document](https://github.com/PureDOS/DAT/wiki/Dispensable-Files).
 
 Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step. The files are usually in the base install directory, but if they're in a subdirectory make sure to keep the folder structure intact.
 
-If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN)_
+If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN and CHDtoOGG)_
 
 Now it's time to create the associated DOSC file for your game.
 
