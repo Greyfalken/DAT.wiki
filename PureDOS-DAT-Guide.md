@@ -6,14 +6,14 @@ So why do we need this DAT file? Well unfortunately, DOS games don't work like m
 
 In order for RA to have a valid set of hashes for DOS games, each game's file structure has to be manually added to a master PureDOS DAT file. That's where you come in. Quite a few games have already been added to the DAT, but there are thousands of DOS games out there and the only way they can eventually get achievement support is if they're in the DAT. Assistance in this effort will ensure a wide range of games are available for RA developers to create sets for.
 
-The first step in helping out is to get access to the Discord. _(Discord link? Or contact info to request access?)_ The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
+The first step in helping out is to get access to the Discord. **_(Discord link? Or contact info to request access?)_** The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
 
 Once you've selected a new game to add to the DAT, it is recommended to look up some information online about the game and running it in DOSBox. Here are some example pages to check out:
 * [MobyGames](https://www.mobygames.com) - This site contains lots of historical information about games that will be useful during this process, such as developer name, year of release on DOS, patches, and details of releases and rereleases.
 * [PCGamingWiki](https://www.pcgamingwiki.com) - See if there's a page for your game here, as sometimes they will contain information about running the game on DOSBox (such as what cycles the game runs best at).
 * [DOSBox Compatibility List](https://www.dosbox.com/comp_list.php) - This site identifies how well games run in the latest vanilla version of DOSBox and the comment threads will often contain useful information on compatibility.
 * [VOGONS](https://www.vogons.org) - This a forum dedicated to getting old games to run on new hardware. It is recommended to search here for any threads dedicated to the game you're planning to implement.
-* _(Add The Patches Scrolls link)_
+* [The Patches Scrolls](https://www.patches-scrolls.de/home) - A website that hosts downloads of official and unofficial patches for old games. Useful resource to acquire any official bug-fixing patches for your game.
 
 Now that you've looked up information about your game and running it in DOSBox, it's time to determine what source media you're going to use.
 
@@ -93,7 +93,7 @@ Next, you'll want to take a look at the files inside your DOSZ and determine whi
 
 Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step. The files are usually in the base install directory, but if they're in a subdirectory make sure to keep the folder structure intact.
 
-If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. _(Need to add instructions for using CHDMAN and CHDtoOGG)_
+If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. **_(Need to add instructions for using CHDMAN and CHDtoOGG)_**
 
 Now it's time to create the associated DOSC file for your game.
 
@@ -135,18 +135,51 @@ After performing your initial testing, we can move on to updating the DOSC based
 
 Now that you've got an idea how the game runs in DOSBox Pure, you can begin tweaking your DOSC to fix any issues.
 
+**run_input**
+
 The first thing you'll want to do is add a line to your DOS.YML file for `run_input`. This will specify commands to run at startup. You can find full documentation of possible inputs [here](https://github.com/PureDOS/DAT/blob/main/yml/README.md#run-input-sequence), but you'll want to start with `run_input: (WAITMODECHANGE)`. The `(WAITMODECHANGE)` command starts playback after the first video mode change. This is useful for bypassing the DOS console that often appears at startup. You'll want to go test it out in RetroArch and make sure it works correctly before moving on.
 
-If `(WAITMODECHANGE)` does not work correctly, or if there is an extended load time prior to any company logos appearing (such as sound initializing), then you may want to use the `(WAIT)` command.
+If `(WAITMODECHANGE)` does not work correctly, or if there is an extended load time prior to any company logos appearing (such as sound initializing), then you may want to use the `(WAIT)` command. Putting `(WAIT:XXXX)` (where XXXX is a number of milliseconds) in your `run_input` command skips the specified number of milliseconds, allowing you to bypass load times and make the game start instantaneously for the user.
+
+`run_input` can also be used in situations where selections need to be made with the keyboard prior to the game starting. For instance, some games do not have a separate setup program, but instead have the user select settings at every startup. Using the keyboard key names found in the [readme](https://github.com/PureDOS/DAT/blob/main/yml/README.md#run-input-sequence), you can have your DOS.YML file automatically make selections for the user.
+
+A combination of the above options will let you streamline the playing experience for users. This process can take some trial and error, especially with wait times, so you'll likely need to do a lot of repeated testing and then changing the DOS.YML.
+
+**Copy Protection Patches**
+
+Many DOS games had some sort of copy protection. This generally took the form of quiz questions that ask you to look up something in the manual or use an included code wheel. However, most of these games have had some form of copy protection bypass patch developed over the years. In general, we do not include "cracked" versions of games in the DAT (unless that is literally the only version available), but the DOSC can be used to apply these kinds of patches during runtime.
+
+The DOSC supports binary patches in IPS, BPS, VCDIFF, or XOR formats. It is recommended to use XOR via the program found [here](https://github.com/PureDOS/MakeXORPatch). If you have a version of your game's executable that has a copy protection patch applied, you can use MakeXORPatch to compare it to the original unaltered executable and produce a `.XOR` file with the same name (example: `GAME.EXE.XOR`). Placing this file in your DOSC (matching the directory structure of the DOSZ) will cause the original file to be updated at runtime to match the version without copy protection.
+
+Note that in rare cases, copy protections may be difficult or impossible to remove, depending on the specific implementation.
+
+**DOSC Menu Options**
+
+In order to provide users with the ability to set certain options (such as sound and language) without needing to run game setup programs, we can configure our DOSC to provide several menu options at startup. Detailed instructions on how to set up the launch configurations can be found on [the main DAT page](https://github.com/PureDOS/DAT?tab=readme-ov-file#dosc-launch-configurations).
+
+You will likely need to have multiple versions of your configuration files to set up the DOSC properly. This will require either running the setup program or even the installation program again and selecting other sound or language options. You will need separate configuration files (and DOS.YML files) for each potential combination of sound/language. Note that the DOS.YML files in DOSC subdirectories inherit all entries from the DOSC's base DOS.YML unless a line is specified, in which case it overwrites the base.
+
+The startup options are also useful for other things in certain rare cases, such as when there are separate executables in the same DOSZ that the user may need to run (like with episodic games). In these cases, make sure to include the line `run_utility: true` in each option's DOS.YML to prevent DOSBox Pure from automatically starting the selected option on subsequent boots.
+
+We do not give names to the default option settings (typically SoundBlaster sound and English language) and just leave them in the base DOSC directory. They will then show up as "Default" on the launch menu.
+
+**Sound Options**
+
+Many old games supported the Roland MT-32 family of sound modules. These synthesizers were external devices that produced significantly improved music in games that were designed to support it. You can find a good list of games that support MT-32 on [the VOGONS wiki](https://www.vogonswiki.com/index.php/List_of_MT-32-compatible_computer_games). Take a look at that list and see if your game appears there. If it does, we'll now add an option for the user to select MT-32 sound at startup.
+
+Why do we make this an option instead of the default? In order to enable proper MT-32 sound support in DOSBox, users will require a separate sound driver ROM that not everyone may have. Appropriate sound driver ROMs can be verified with the [PureDOSDAT_Extra.xml](https://github.com/PureDOS/DAT/blob/main/PureDOSDAT_Extra.xml) DAT file.
+
+After confirming that your game properly supports MT-32 sound, you need to determine which sound driver to use. If 'yes' appears in either the "CM Series" or "MT-32 'New'" columns on the VOGONS wiki, use the `CM-32L ROM v1.02 (1989) (Roland).dosx` driver. If 'yes' appears in the "MT-32 'Old'" column instead, use the 'MT-32 ROM v1.07 (1987) (Roland).dosx' driver. If 'Roland SC-55' appears in the "Original Audio Hardware (if not Roland MT-32)" column, you can add the `SoundFont Roland SC-55 Presets (2015) (Deemster).dosx` (General MIDI) driver in addition to the MT-32 driver.
+
+Once you've identified which driver(s) your game utilizes, you can set up the options in your DOSC. For MT-32 options, ensure the DOS.YMLs have the line `sound_mt32: CM-32L ROM v1.02 (1989) (Roland).dosx` or `sound_mt32: MT-32 ROM v1.07 (1987) (Roland).dosx`. For General MIDI (Roland SC-55) options, include the line `sound_midi: SoundFont Roland SC-55 Presets (2015) (Deemster).dosx`.
+ 
+Some very old games may support Tandy (3-voice) sound. This often provides slightly better sound quality than the default PC speaker. In these cases, we will make Tandy sound the default and PC speaker the option since no additional files are required.
+
+**Language Options**
+
+Similar to the sound options, if the installation or setup programs allow for selection of languages, we add them here. As before, you will need to include separate configuration files for each option. Some games may use command line parameters to select language instead, in which case you will just need a separate DOS.YML file with an updated `run_input` line.
 
 -----
-
-Updating Your DOSC
- * Intro
- * run_input
- * Sound options
- * Language options
- * Copy protection
 
 Running a CD game without the CD
 
