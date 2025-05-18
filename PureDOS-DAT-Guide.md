@@ -172,7 +172,7 @@ Why do we make this an option instead of the default? In order to enable proper 
 After confirming that your game properly supports MT-32 sound, you need to determine which sound driver to use. If 'yes' appears in either the "CM Series" or "MT-32 'New'" columns on the VOGONS wiki, use the `CM-32L ROM v1.02 (1989) (Roland).dosx` driver. If 'yes' appears in the "MT-32 'Old'" column instead, use the 'MT-32 ROM v1.07 (1987) (Roland).dosx' driver. If 'Roland SC-55' appears in the "Original Audio Hardware (if not Roland MT-32)" column, you can add the `SoundFont Roland SC-55 Presets (2015) (Deemster).dosx` (General MIDI) driver in addition to the MT-32 driver.
 
 Once you've identified which driver(s) your game utilizes, you can set up the options in your DOSC. For MT-32 options, ensure the DOS.YMLs have the line `sound_mt32: CM-32L ROM v1.02 (1989) (Roland).dosx` or `sound_mt32: MT-32 ROM v1.07 (1987) (Roland).dosx`. For General MIDI (Roland SC-55) options, include the line `sound_midi: SoundFont Roland SC-55 Presets (2015) (Deemster).dosx`.
- 
+
 Some very old games may support Tandy (3-voice) sound. This often provides slightly better sound quality than the default PC speaker. In these cases, we will make Tandy sound the default and PC speaker the option since no additional files are required.
 
 **Language Options**
