@@ -81,11 +81,11 @@ Once you've started the installation program, I recommend having a document prog
 Here are some typical installation options and how to handle them:
 * Installation directory: This generally doesn't matter too much. You can just install to the default. The programs users build DOSZs with will sort files into the proper directories. You don't need to record this one in your installation instructions.
 * Sound: In general, the "default" for sound selection will be SoundBlaster Pro if it is available. If there are issues with SoundBlaster playing, AdLib may also be used. If the game supports MT-32 sound, that can be ignored for now as it will be added as an option later in the process.
-* Graphics: You should always select the best graphics and highest resolutions.
+* Graphics: You should always select the best graphics and highest resolutions. **_(Should we define a specific resolution to target? 640x480?)_**
 * Install size: This usually only appears for CD-based games. Initially, you should select the smallest install size. This will give you the minimum number of files required to run the game with the CD mounted. When attempting to get the game to run without the CD later, you might have to come back and try the largest install size.
 * Joystick: Do not enable the joystick if given the option, as DOSBox Pure automatically converts controller inputs into mouse/keyboard inputs.
 
-After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. If your game has any _official_ patches from the developers that fix critical bugs, you should apply those now. If the patch is an executable file, you will need to run it from within DOSBox.
+After installation, do not run the game. If it auto-runs after the install program, try to quit out as quickly as possible. If your game has any official patches from the developers that fix critical bugs, you should apply those now. If the patch is an executable file, you will need to run it from within DOSBox.
 
 After patching, zip up everything in the base install directory where the game executable is. This will be your DOSZ and we want to keep the files exactly as they are after installation (and official patches). Name the file in the following format: `GAMENAME (YEAR) (COMPANY).dosz`. GAMENAME should follow Chapter 2 of [The Official No-Intro Convention](https://datomatic.no-intro.org/stuff/The%20Official%20No-Intro%20Convention%20(20071030).pdf). YEAR and COMPANY can be found on the [MobyGames](https://www.mobygames.com) page for the game.
 
@@ -179,9 +179,9 @@ Some very old games may support Tandy (3-voice) sound. This often provides sligh
 
 Similar to the sound options, if the installation or setup programs allow for selection of languages, we add them here. As before, you will need to include separate configuration files for each option. Some games may use command line parameters to select language instead, in which case you will just need a separate DOS.YML file with an updated `run_input` line.
 
------
+**Converting CD games to run without the CD**
 
-Running a CD game without the CD
+-----
 
 Variants
  * Intro
