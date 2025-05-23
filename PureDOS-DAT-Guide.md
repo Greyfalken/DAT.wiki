@@ -181,19 +181,39 @@ Similar to the sound options, if the installation or setup programs allow for se
 
 **Converting CD games to run without the CD**
 
------
+In certain cases, some games that normally require the CD to be mounted in order to run can be setup to run without the CD. This allows us to remove the CD image from the DOSZ, significantly reducing the total file size. Unfortunately, the method of doing this can vary greatly from game to game. Here are some suggestions to get you started:
 
-Variants
- * Intro
- * Installation Variants
- * Digital Store Variants
- * Unofficial Patch Variants
+* The easiest thing to do is a Google search. Somebody else may have already done the work for you and provided instructions on how to set it up.
+* If the installation program allowed you to choose the install size, go back and reinstall using the largest option. Create a new DOSZ with this larger install and without the CD image. Try to run it. Sometimes, the largest install size is enough to allow the game to run without the CD.
+* If it still won't run, take note of any error messages the game displays. They might identify what files it is looking for on the CD. If so, try copying those files from the CD to the game install directory, maintaining folder structure. Also check in any config or ini files to see if there's a line that identifies the CD drive. You'll need to update those to point at the C: drive instead.
+
+If any of the above works and you manage to get the game running without the CD mounted, be sure to note down the steps you took. You'll have to include those in your documentation later.
+
+## Adding Variants
+
+Variants allow you to add certain alternate versions of a game to a separate DAT file from the main one. We typically only use this in a few specific cases, listed below.
+
+**Installation Variants**
+
+Installation variants should only be added in cases where hashes for the install media cannot be linked (via Redump, TGOD, or TDC). If you had to procure the game from elsewhere, an installation variant will provide hashes to allow users to confirm that their install media matches.
+
+If this is applicable to your game, put the install media images in a separate DOSZ file and add `(Installation)` to the end of the name.
+
+**Digital Store Variants**
+
+Many DOS games are currently available for purchase on digital storefronts like Good Old Games (GOG) or Steam. If you have access to your game from those storefronts, you should check and see if you can build your DOSZ from those copies. If you can, then you do not need to add a variant and can just note in your documentation that the digital versions match the base.
+
+If the digital store versions do not match your base DOSZ in a significant way, then you can create a new DOSZ for the digital version. Add `(GOG)`, `(Steam)`, or `(GOG, Steam)` to the end of the name as applicable. However, before adding a variant for this, you should also check and see if you can change the way you installed the game or how you set up config files to get your base DOSZ to match the digital versions. It is better to have fewer different versions as that will keep the total DAT size down.
+
+**Unofficial Patch Variants**
+
+In very rare cases, you may want to add a variant for an unofficial patch that was created to fix one or more critical bugs with the game. In general, we don't tend to add unofficial patches that attempt to modernize older games by improving the graphics or updating the control scheme.
+
+If you have an unofficial patch you'd like to add, create a new DOSZ with it applied and add the name of the patch in parenthesis at the end of the filename.
+
+-----
 
 DAT Creation and Documentation
  * Intro
  * MakePureDOSDAT
  * PR template
-
-Creating PRs (?)
-
-Updating PRs (?)
