@@ -219,7 +219,49 @@ You will also need to create a separate DOSC with the same name as the variant, 
 
 At this point, you should have your DOSZ and DOSC files for the base game and any variants you'll be including, and they should be tested and running correctly within RetroArch. It's now time to create the necessary documentation and update the DAT files on GitHub.
 
-The first thing you'll need to do is to use [MakePureDOSDAT](https://github.com/PureDOS/MakePureDOSDAT) on your DOSZ files. Put the MakePureDOSDAT executable in the same folder as your DOSZ files and use the following command: `MakePureDOSDAT PathToFile.dosz PathToAnotherFile.dosz >MyPureDOSDAT.xml`. This will create an XML file containing the data that you will be adding to the DAT files.
+The first thing you'll need to do is to use [MakePureDOSDAT](https://github.com/PureDOS/MakePureDOSDAT) on your DOSZ files. Put the MakePureDOSDAT executable in the same folder as your DOSZ files and use the command prompt to run the following command: `MakePureDOSDAT PathToFile.dosz PathToAnotherFile.dosz >MyPureDOSDAT.xml`. This will create an XML file containing the data that you will be adding to the DAT files.
+
+Next, you'll need to add some additional information to the MakePureDOSDAT output. Open up the XML file you produced in the last step in a document editor (such as [Notepad++](https://notepad-plus-plus.org/)). You'll see an entry for each of your DOSZ files that starts with `<game name="file.dosz">` and ends with `</game>`. For the base game entry, after the `<developer>Name</developer>` line, you will add the following additional lines:
+
+* Put source media information and installation instructions, to include any steps for enabling the game to run without the CD as well as steps for applying official patches, between `<comment>` and `</comment>`.
+* Put a brief list of the contents of your DOSC/DOS.YML between `<comment_dosc>` and `</comment_dosc>`.
+* Put a link to your installation media source (Redump, TGOD, or TDC if applicable) between `<link type="media">` and `</link>`. NOTE: Do not put any links to download sites, unless the game is freeware (in which case you should use `<link type="freeware">` instead).
+* Put a link to an official patch you've applied (if applicable) between `<link type="patch">` and `</link>`.
+
+You can use multiple lines and indentation in your comments to make it easier to read. Here is an example of what the additional lines will look like:
+
+    <game name="Torin's Passage (1995) (Sierra On-Line).dosz">
+        <description>Torin's Passage</description>`
+        <year>1995</year>
+	<developer>Sierra On-Line</developer>
+	<comment>
+		Installed from Redump-verified CD-ROM: Torin's Passage (USA)
+		During install, make sure to select NO for performing automatic hardware and graphics speed tests
+		Installation options:
+			Audio: Sound Blaster
+			Directory: C:\SIERRA\TORINDOS
+		After install, copy the FRENCH, GERMAN, MOVIE, and PATCHES directories from the CD to the install directory
+		Then copy the files RESMAP.000, RESMDT.000, RESOURCE.AUD, RESOURCE.SFX, and RESSCI.000 from the CD to the install directory
+		Make the following changes to RESOURCE.CFG (no spaces at the end of these lines):
+			Change line 22 to resSfx= C:\
+			Change line 23 to resAud= C:\
+			Change line 24 to resMap= C:\
+			Change line 25 to movieDir= C:\MOVIE
+			Change line 26 to patchDir= C:\;C:\PATCHES
+		Copy the files from the official Torin's Passage patch to the PATCHES directory in the install directory
+	</comment>
+	<comment_dosc>
+		CPU max year set to 1995
+		Auto start
+		Configuration files
+		English, French, and German language options
+		Customized .BAT files to start the game in each language
+	</comment_dosc>
+	<link type="media">http://redump.org/disc/10234/</link>
+	<link type="patch">http://www.sierrahelp.com/Patches-Updates/Patches-Updates-Games/MiscGamesUpdates.html#Torin</link>
+	<rom name="BOOTDISK.EXE" size="36371" crc="031d1607" md5="baedf560bf41f48859d5f015886aeb8d" sha1="eb798411b03ef4be39217d5539edad1e5be31607" date="1995-11-06 18:27:50"/>
+
+Test
 
 -----
 
