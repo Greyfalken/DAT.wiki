@@ -205,11 +205,21 @@ Many DOS games are currently available for purchase on digital storefronts like 
 
 If the digital store versions do not match your base DOSZ in a significant way, then you can create a new DOSZ for the digital version. Add `(GOG)`, `(Steam)`, or `(GOG, Steam)` to the end of the name as applicable. However, before adding a variant for this, you should also check and see if you can change the way you installed the game or how you set up config files to get your base DOSZ to match the digital versions. It is better to have fewer different versions as that will keep the total DAT size down.
 
+You will also need to create a separate DOSC with the same name as the variant, even if the contents of the DOSC are the same as the base.
+
 **Unofficial Patch Variants**
 
 In very rare cases, you may want to add a variant for an unofficial patch that was created to fix one or more critical bugs with the game. In general, we don't tend to add unofficial patches that attempt to modernize older games by improving the graphics or updating the control scheme.
 
 If you have an unofficial patch you'd like to add, create a new DOSZ with it applied and add the name of the patch in parenthesis at the end of the filename.
+
+You will also need to create a separate DOSC with the same name as the variant, even if the contents of the DOSC are the same as the base.
+
+## Updating the DAT
+
+At this point, you should have your DOSZ and DOSC files for the base game and any variants you'll be including, and they should be tested and running correctly within RetroArch. It's now time to create the necessary documentation and update the DAT files on GitHub.
+
+The first thing you'll need to do is to use [MakePureDOSDAT](https://github.com/PureDOS/MakePureDOSDAT) on your DOSZ files. Put the MakePureDOSDAT executable in the same folder as your DOSZ files and use the following command: `MakePureDOSDAT PathToFile.dosz PathToAnotherFile.dosz >MyPureDOSDAT.xml`. This will create an XML file containing the data that you will be adding to the DAT files.
 
 -----
 
