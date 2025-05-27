@@ -231,37 +231,37 @@ Next, you'll need to add some additional information to the MakePureDOSDAT outpu
 You can use multiple lines and indentation in your comments to make it easier to read. Here is an example of what the additional lines will look like:
 
     <game name="Torin's Passage (1995) (Sierra On-Line).dosz">
-        <description>Torin's Passage</description>`
-        <year>1995</year>
-	<developer>Sierra On-Line</developer>
-	<comment>
-		Installed from Redump-verified CD-ROM: Torin's Passage (USA)
-		During install, make sure to select NO for performing automatic hardware and graphics speed tests
-		Installation options:
-			Audio: Sound Blaster
-			Directory: C:\SIERRA\TORINDOS
-		After install, copy the FRENCH, GERMAN, MOVIE, and PATCHES directories from the CD to the install directory
-		Then copy the files RESMAP.000, RESMDT.000, RESOURCE.AUD, RESOURCE.SFX, and RESSCI.000 from the CD to the install directory
-		Make the following changes to RESOURCE.CFG (no spaces at the end of these lines):
-			Change line 22 to resSfx= C:\
-			Change line 23 to resAud= C:\
-			Change line 24 to resMap= C:\
-			Change line 25 to movieDir= C:\MOVIE
-			Change line 26 to patchDir= C:\;C:\PATCHES
-		Copy the files from the official Torin's Passage patch to the PATCHES directory in the install directory
-	</comment>
-	<comment_dosc>
-		CPU max year set to 1995
-		Auto start
-		Configuration files
-		English, French, and German language options
-		Customized .BAT files to start the game in each language
-	</comment_dosc>
-	<link type="media">http://redump.org/disc/10234/</link>
-	<link type="patch">http://www.sierrahelp.com/Patches-Updates/Patches-Updates-Games/MiscGamesUpdates.html#Torin</link>
-	<rom name="BOOTDISK.EXE" size="36371" crc="031d1607" md5="baedf560bf41f48859d5f015886aeb8d" sha1="eb798411b03ef4be39217d5539edad1e5be31607" date="1995-11-06 18:27:50"/>
+            <description>Torin's Passage</description>`
+            <year>1995</year>
+            <developer>Sierra On-Line</developer>
+            <comment>
+                    Installed from Redump-verified CD-ROM: Torin's Passage (USA)
+                    During install, make sure to select NO for performing automatic hardware and graphics speed tests
+                    Installation options:
+                            Audio: Sound Blaster
+                            Directory: C:\SIERRA\TORINDOS
+                    After install, copy the FRENCH, GERMAN, MOVIE, and PATCHES directories from the CD to the install directory
+                    Then copy the files RESMAP.000, RESMDT.000, RESOURCE.AUD, RESOURCE.SFX, and RESSCI.000 from the CD to the install directory
+                    Make the following changes to RESOURCE.CFG (no spaces at the end of these lines):
+                            Change line 22 to resSfx= C:\
+                            Change line 23 to resAud= C:\
+                            Change line 24 to resMap= C:\
+                            Change line 25 to movieDir= C:\MOVIE
+                            Change line 26 to patchDir= C:\;C:\PATCHES
+                    Copy the files from the official Torin's Passage patch to the PATCHES directory in the install directory
+            </comment>
+            <comment_dosc>
+                    CPU max year set to 1995
+                    Auto start
+                    Configuration files
+                    English, French, and German language options
+                    Customized .BAT files to start the game in each language
+            </comment_dosc>
+            <link type="media">http://redump.org/disc/10234/</link>
+            <link type="patch">http://www.sierrahelp.com/Patches-Updates/Patches-Updates-Games/MiscGamesUpdates.html#Torin</link>
+            <rom name="BOOTDISK.EXE" size="36371" crc="031d1607" md5="baedf560bf41f48859d5f015886aeb8d" sha1="eb798411b03ef4be39217d5539edad1e5be31607" date="1995-11-06 18:27:50"/>
 
-Test
+For installation variants, you can just add a `<comment>` describing the source media and `<link type="media">` to link to the archive page. For digital variants, just use `<comment_dosc>` and `<link type="store">` with a link to the store page for the game. For unofficial patch variants, use `<comment>` to describe the patch and `<link type="patch">` to provide a link to the patch download.
 
 -----
 
