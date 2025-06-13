@@ -275,7 +275,7 @@ For the PR description, you'll want to include (at a minimum) source information
     
     - Installed from X X.X" floppy disks matching The Good Old Days ID: [XXXX](https://www.goodolddays.net/en/diskimages/?id=XXXX)
     
-    - Matches TDC Entry: `XXXX`
+    - Matches TDC Entry: [XXXX](https://puredos.github.io/tdc-browser/?/22/XXXX)
     
     ### Installation Options
     
