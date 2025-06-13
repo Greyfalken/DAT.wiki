@@ -44,7 +44,7 @@ Make sure to check the entries for version number, language, and any notes that 
 
 **Total DOS Collection (TDC)**
 
-If a game is not archived on either Redump or TGOD, another possible source is the Total DOS Collection. Originally, TDC was just an archive of installed games in a ready-to-run format, but in the last few years they have been adding more installation media to their archive. Unfortunately, they do not keep a website of archive entries that can be referenced like Redump or TGOD. It is also difficult to use as a source because they do yearly updates to the archive that often change the names of entries. However, sometimes this is the only option available. If using TDC, try to use the latest version of the archive available and make note of the full name of the entry you're sourcing.
+If a game is not archived on either Redump or TGOD, another possible source is the Total DOS Collection. Originally, TDC was just an archive of installed games in a ready-to-run format, but in the last few years they have been adding more installation media to their archive. When using TDC, try to use the latest version of the archive available as they release a new version each year (the current version as of the writing of this guide is #22 from August 2024). Psyraven has created a [TDC DAT Browser](https://puredos.github.io/tdc-browser/) that you can use to create links for referencing TDC entries in the PureDOS DAT files.
 
 **Other Sources**
 
