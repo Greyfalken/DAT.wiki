@@ -93,7 +93,11 @@ Next, you'll want to take a look at the files inside your DOSZ and determine whi
 
 Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step. The files are usually in the base install directory, but if they're in a subdirectory make sure to keep the folder structure intact.
 
-If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. **_(Need to add instructions for using CHDMAN and CHDtoOGG)_**
+If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. Note that CHDMAN normally compresses the CHDs it creates, so you'll have to use the command line parameter `-c none` to prevent compression. Alternately, you can put the following line in a .bat file and run it in the same directory as the CHDMAN executable and your image files:
+
+    for /r %%i in (*.cue, *.iso) do chdman createcd -c none -i "%%i" -o "%%~ni.chd"
+
+**_(Need to add instructions for using CHDtoOGG)_**
 
 Now it's time to create the associated DOSC file for your game.
 
