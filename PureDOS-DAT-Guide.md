@@ -6,7 +6,7 @@ So why do we need this DAT file? Well unfortunately, DOS games don't work like m
 
 In order for RA to have a valid set of hashes for DOS games, each game's file structure has to be manually added to a master PureDOS DAT file. That's where you come in. Quite a few games have already been added to the DAT, but there are thousands of DOS games out there and the only way they can eventually get achievement support is if they're in the DAT. Assistance in this effort will ensure a wide range of games are available for RA developers to create sets for.
 
-The first step in helping out is to get access to the Discord. **_(Discord link? Or contact info to request access?)_** The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
+The first step in helping out is to get access to the Discord. **_(Access procedures pending potential Discord channel restructure)_** The Discord channel is used for coordination and asking questions. The latest version of the DOSBox Pure core is uploaded to a channel there and you can get a link to the Google Sheet being used to track game additions. The spreadsheet will allow you to easily check which games have already been added as well as which games are being actively worked by other users to prevent duplication of effort.
 
 Once you've selected a new game to add to the DAT, it is recommended to look up some information online about the game and running it in DOSBox. Here are some example pages to check out:
 * [MobyGames](https://www.mobygames.com) - This site contains lots of historical information about games that will be useful during this process, such as developer name, year of release on DOS, patches, and details of releases and rereleases.
@@ -263,9 +263,71 @@ You can use multiple lines and indentation in your comments to make it easier to
 
 For installation variants, you can just add a `<comment>` describing the source media and `<link type="media">` to link to the archive page. For digital variants, just use `<comment_dosc>` and `<link type="store">` with a link to the store page for the game. For unofficial patch variants, use `<comment>` to describe the patch and `<link type="patch">` to provide a link to the patch download.
 
------
+Now you're ready to submit a Pull Request on GitHub. As part of the PR, upload all DOSC files for your game to the DOSC directory and update the appropriate DAT XML files with the output from MakePureDOSDAT. Make sure to insert your game's data in the appropriate alphabetical spot in the DAT file.
 
-DAT Creation and Documentation
- * Intro
- * MakePureDOSDAT
- * PR template
+For the PR description, you'll want to include (at a minimum) source information, installation instructions, and DOSC contents. Here is the template I use for my own PRs:
+
+    ## Game (Year) (Developer)
+    
+    ### Source Media
+    
+    - Installed from Redump-verified CD-ROM: [XXXX](http://redump.org/disc/XXXX/)
+    
+    - Installed from X X.X" floppy disks matching The Good Old Days ID: [XXXX](https://www.goodolddays.net/en/diskimages/?id=XXXX)
+    
+    - Matches TDC Entry: `XXXX`
+    
+    ### Installation Options
+    
+    - Options (if applicable)
+    
+    How to run the DOSZ without the DOSC, if necessary.
+    
+    Configuration is contained in the DOSC instead of the DOSZ, so installation options do not matter. To play the game without the DOSC, users can run `XXXX` to produce `XXXX`.
+    
+    No options during installation.
+    
+    ### Official Patches
+    
+    Installed the official XXXX patch found [here](XXXX). Patch information.
+    
+    No official patch is necessary.
+    
+    ### DOSC Contents
+    
+    - Auto start
+    - Configuration file
+    - Copy protection patch
+    - MT-32 sound option
+    
+    ### Installation Variants
+    
+    Install disks matching TGOD ID XXXX have been added as an installation variant.
+    
+    The Redump-verified CD-ROM has been added as an installation variant.
+    
+    The CD is required to play, so no installation variant is provided.
+    
+    No install media available.
+    
+    ### Digital Store Variants
+    
+    The GOG version is provided as a variant. DOSC information.
+    
+    The Steam version is provided as a variant. DOSC information.
+    
+    The GOG and Steam versions match and are provided as a variant. DOSC information.
+    
+    The GOG/Steam version matches the base, so no variant is provided.
+    
+    The game is not available on GOG or Steam.
+    
+    ### Unofficial Patch Variants
+    
+    XXXX patch has been added as a miscellaneous variant. Patch information.
+    
+    No unofficial patches were found.
+
+When using the above template, I just remove every non-applicable line and then update the remaining ones with the specific information for the game being added. This covers the majority of things that come up when adding a game.
+
+Once you've submitted your PR, the entry will be added to the Unverified DATs. A verification process is currently under development that will allow users to run through a checklist and verify each entry for addition to the main DATs.
