@@ -93,11 +93,11 @@ Next, you'll want to take a look at the files inside your DOSZ and determine whi
 
 Lastly, you'll want to extract any configuration files (if present) to potentially move them to your DOSC. They will often have extensions like `.cfg` or `.ini`. One of the easiest ways to find them is to sort the installed files by date modified. In general, files copied from install media will retain their original timestamps, but configuration files will be new files written to the hard drive with a timestamp matching the time you installed the game. Remove the files you find and store them separately, as we'll need them in the next step. The files are usually in the base install directory, but if they're in a subdirectory make sure to keep the folder structure intact.
 
-If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `\CD` in the DOSZ. Note that CHDMAN normally compresses the CHDs it creates, so you'll have to use the command line parameter `-c none` to prevent compression. Alternately, you can put the following line in a .bat file and run it in the same directory as the CHDMAN executable and your image files:
+If the game requires the CD to run, you'll need to convert the CD image to uncompressed CHD format using the CHDMAN program and place it in a directory labeled `CD` in the DOSZ. Note that CHDMAN normally compresses the CHDs it creates, so you'll have to use the command line parameter `-c none` to prevent compression. Alternately, you can put the following line in a .bat file and run it in the same directory as the CHDMAN executable and your image files:
 
     for /r %%i in (*.cue, *.iso) do chdman createcd -c none -i "%%i" -o "%%~ni.chd"
 
-**_(Need to add instructions for using CHDtoOGG)_**
+If the CD image had one or more audio tracks in addition to the data track before you converted to CHD, then you will also need to use the program [CHDtoOGG](https://github.com/PureDOS/CHDtoOGG) to compress the audio tracks. Follow the usage instructions on that page and make sure to include the `-x` parameter. Generally, we use the default setting for quality. If your game only uses the audio tracks and not the data track, also include the `-n` parameter to output an empty data track. Save the XML output for later, you'll need it when you produce your DAT input. For now, place the .bin, .ogg, and .cue files output from CHDtoOGG into your DOSZ instead of the CHD.
 
 Now it's time to create the associated DOSC file for your game.
 
@@ -191,7 +191,7 @@ In certain cases, some games that normally require the CD to be mounted in order
 * If the installation program allowed you to choose the install size, go back and reinstall using the largest option. Create a new DOSZ with this larger install and without the CD image. Try to run it. Sometimes, the largest install size is enough to allow the game to run without the CD.
 * If it still won't run, take note of any error messages the game displays. They might identify what files it is looking for on the CD. If so, try copying those files from the CD to the game install directory, maintaining folder structure. Also check in any config or ini files to see if there's a line that identifies the CD drive. You'll need to update those to point at the C: drive instead.
 
-If any of the above works and you manage to get the game running without the CD mounted, be sure to note down the steps you took. You'll have to include those in your documentation later.
+If any of the above works and you manage to get the game running without the CD mounted, be sure to note down the steps you took as you'll need to include those in your documentation later. You can then remove the CD image from the DOSZ.
 
 ## Adding Variants
 
@@ -267,6 +267,8 @@ You can use multiple lines and indentation in your comments to make it easier to
 
 For installation variants, you can just add a `<comment>` describing the source media and `<link type="media">` to link to the archive page. For digital variants, just use `<comment_dosc>` and `<link type="store">` with a link to the store page for the game. For unofficial patch variants, use `<comment>` to describe the patch and `<link type="patch">` to provide a link to the patch download.
 
+If you used CHDtoOGG in an earlier step to compress CD music tracks, you will also need to replace the `rom` entries for the .bin, .ogg, and .cue files in your XML with the output you recorded from CHDtoOGG. Remember to keep the files in a `CD` directory (i.e., `name="CD/Game Name (Track 1).bin"`).
+
 Now you're ready to submit a Pull Request on GitHub. As part of the PR, upload all DOSC files for your game to the DOSC directory and update the appropriate DAT XML files with the output from MakePureDOSDAT. Make sure to insert your game's data in the appropriate alphabetical spot in the DAT file.
 
 For the PR description, you'll want to include (at a minimum) source information, installation instructions, and DOSC contents. Here is the template I use for my own PRs:
@@ -334,4 +336,4 @@ For the PR description, you'll want to include (at a minimum) source information
 
 When using the above template, I just remove every non-applicable line and then update the remaining ones with the specific information for the game being added. This covers the majority of things that come up when adding a game.
 
-Once you've submitted your PR, the entry will be added to the Unverified DATs. A verification process is currently under development that will allow users to run through a checklist and verify each entry for addition to the main DATs.
+Once you've submitted your PR, the entry will be added to the Unverified DATs. A verification process is currently under development that will allow reviewers to run through a checklist and verify each entry for addition to the main DATs.
