@@ -23,7 +23,7 @@ In order to make it easier for users to determine if they have compatible source
 
 **Redump**
 
-Redump is an effort to create an archive of game CD/DVD releases. Their website can be found at [redump.org](http://redump.org/). While CDs did not exist for a portion of DOS' lifetime, many older DOS games were later rereleased on CD. If possible, it is preferable to use these as an archive source as they tend to be the most up-to-date and widely-available versions of games. Find and note down the web address for the page of the specific disc being used. Generally, the latest (USA) version is used as a source, unless there are specific reasons not to (such as another version being more complete or compatible).
+Redump is an effort to create an archive of game CD/DVD releases. Their website can be found at [redump.info](http://redump.info/). While CDs did not exist for a portion of DOS' lifetime, many older DOS games were later rereleased on CD. If possible, it is preferable to use these as an archive source as they tend to be the most up-to-date and widely-available versions of games. Find and note down the web address for the page of the specific disc being used. Generally, the latest (USA) version is used as a source, unless there are specific reasons not to (such as another version being more complete or compatible).
 
 **The Good Old Days (TGOD)**
 
@@ -277,7 +277,7 @@ For the PR description, you'll want to include (at a minimum) source information
     
     ### Source Media
     
-    - Installed from Redump-verified CD-ROM: [XXXX](http://redump.org/disc/XXXX/)
+    - Installed from Redump-verified CD-ROM: [XXXX](http://redump.info/disc/XXXX/)
     
     - Installed from X X.X" floppy disks matching The Good Old Days ID: [XXXX](https://www.goodolddays.net/en/diskimages/?id=XXXX)
     
